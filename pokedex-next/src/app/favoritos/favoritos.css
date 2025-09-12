@@ -1,0 +1,21 @@
+.btn-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}   
+
+.fav-btn-nav {
+  margin-top: 0.8rem;
+  padding: 0.6rem 1rem;
+  background-color: #ef5350;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.fav-btn-nav:hover {
+  background-color: #d32f2f;
+}

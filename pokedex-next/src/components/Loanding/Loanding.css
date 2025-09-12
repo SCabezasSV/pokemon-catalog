@@ -1,0 +1,25 @@
+.imagenCarga {
+  display: flex;
+  justify-content: center;
+  width: 650px;
+  height: auto;
+  margin: 2rem auto;
+}
+
+@media (max-width: 525px) {
+  .imagenCarga {
+    justify-content: center;
+    width: 350px;
+    height: auto;
+    margin: 2rem auto;
+  }
+}
+
+@media (min-width: 526px) and (max-width: 800px) {
+  .imagenCarga {
+    justify-content: center;
+    width: 550px;
+    height: auto;
+    margin: 2rem auto;
+  }
+}

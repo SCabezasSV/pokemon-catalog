@@ -8,6 +8,7 @@
   box-shadow: 0 6px 14px rgba(239, 83, 80, 0.25);
   text-align: center;
   animation: fadeIn 0.4s ease-in-out;
+  display: flexbox;
 }
 
 .back-btn {
