@@ -11,7 +11,9 @@ El objetivo es mostrar la evolución del proyecto y permitir la comparación ent
 ## 🚀 Estructura del proyecto
 
 ├── pokedex-react/ # Versión original con Create React App
+
 ├── pokedex-next/ # Versión migrada con Next.js 13
+
 └── README.md # Este archivo
 
 
