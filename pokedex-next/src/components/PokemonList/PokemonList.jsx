@@ -11,9 +11,15 @@ export default function PokemonList({ pokemons, search, currentPage, totalPages 
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
 
+  // Buscador sobre todos los Pokémon precargados
   const filteredPokemons = pokemons.filter((p) =>
     p?.name?.toLowerCase().includes((search || "").toLowerCase())
   );
+
+  // Solo mostramos 6 por página
+  const pokemonsPerPage = 6;
+  const start = (currentPage - 1) * pokemonsPerPage;
+  const paginatedPokemons = filteredPokemons.slice(start, start + pokemonsPerPage);
 
   const changePage = (page) => {
     const params = new URLSearchParams(searchParams);
@@ -26,10 +32,11 @@ export default function PokemonList({ pokemons, search, currentPage, totalPages 
 
   if (isPending) return <Loanding />;
 
+  
   return (
     <div>
       <div className="pokemon-grid">
-        {filteredPokemons.map((pokemon) => (
+        {paginatedPokemons.map((pokemon) => (
           <PokemonCard key={pokemon.id} pokemon={pokemon} />
         ))}
       </div>
