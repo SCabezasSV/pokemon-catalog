@@ -1,30 +1,19 @@
 "use client";
 
-import { useSearchParams, useRouter, notFound } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useTransition } from "react";
 import PokemonCard from "../PokemonCard/PokemonCard";
 import Loanding from "../Loanding/Loanding";
 import "./PokemonList.css";
 
-export default function PokemonList({ pokemons, search }) {
-  const searchParams = useSearchParams();
+export default function PokemonList({ pokemons, search, currentPage, totalPages }) {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
-
-  const currentPage = parseInt(searchParams.get("page") || "1", 10);
 
   const filteredPokemons = pokemons.filter((p) =>
     p?.name?.toLowerCase().includes((search || "").toLowerCase())
   );
-
-  const pokemonsPerPage = 6;
-  const start = (currentPage - 1) * pokemonsPerPage;
-  const paginatedPokemons = filteredPokemons.slice(start, start + pokemonsPerPage);
-  const totalPages = Math.ceil(filteredPokemons.length / pokemonsPerPage);
-
-  if (currentPage < 1 || currentPage > totalPages) {
-    notFound();
-  }
 
   const changePage = (page) => {
     const params = new URLSearchParams(searchParams);
@@ -35,33 +24,25 @@ export default function PokemonList({ pokemons, search }) {
     });
   };
 
-  if (isPending) {
-    return <Loanding />;
-  }
+  if (isPending) return <Loanding />;
 
   return (
     <div>
       <div className="pokemon-grid">
-        {paginatedPokemons.map((pokemon) => (
+        {filteredPokemons.map((pokemon) => (
           <PokemonCard key={pokemon.id} pokemon={pokemon} />
         ))}
       </div>
 
-      {filteredPokemons.length > pokemonsPerPage && (
+      {totalPages > 1 && (
         <div className="pagination">
-          <button
-            onClick={() => changePage(currentPage - 1)}
-            disabled={currentPage <= 1}
-          >
+          <button onClick={() => changePage(currentPage - 1)} disabled={currentPage <= 1}>
             ◀ Anterior
           </button>
           <span>
             Página {currentPage} de {totalPages}
           </span>
-          <button
-            onClick={() => changePage(currentPage + 1)}
-            disabled={currentPage >= totalPages}
-          >
+          <button onClick={() => changePage(currentPage + 1)} disabled={currentPage >= totalPages}>
             Siguiente ▶
           </button>
         </div>
