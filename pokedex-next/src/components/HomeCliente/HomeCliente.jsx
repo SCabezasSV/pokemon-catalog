@@ -49,7 +49,7 @@ export default function HomeClient({ pokemons, totalCount }) {
     }
 
     let offset = 0;
-    while (offset < 156) {
+    while (offset < totalCount) {
       fetchBatch(offset);
       offset += 50;
     }

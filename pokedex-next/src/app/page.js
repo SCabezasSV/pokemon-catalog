@@ -8,7 +8,7 @@ export default async function Home({ searchParams: searchParamsPromise }) {
   const limit = 6; // 6 por página
   const offset = (page - 1) * limit;
   // ⚠️ Sobrescribir el count porque la API trae 1300+ (en el return se deja la NOTA)
-  const totalCount = 151; //Si quieremos probar con todos, borrar esta linea y cambiar el return
+  const totalCount = 156; //Si quieremos probar con todos, borrar esta linea y cambiar el return
   const totalPages = Math.ceil(totalCount / limit);
 
   // 🚨 Validación de página inválida
